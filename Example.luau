@@ -1,13 +1,13 @@
-local Library = loadstring(game:HttpGet("https://github.com/lamduck2005/Fluent-Renewed-Plus/releases/latest/download/Fluent.luau"))()
-local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/lamduck2005/Fluent-Renewed-Plus/master/Addons/SaveManager.luau"))()
-local InterfaceManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/lamduck2005/Fluent-Renewed-Plus/master/Addons/InterfaceManager.luau"))()
-local ExtraSetting = loadstring(game:HttpGet("https://raw.githubusercontent.com/lamduck2005/Fluent-Renewed-Plus/master/Addons/ExtraSetting.luau"))()
- 
-local Window = Library:Window{
-	Title = `Fluent Renewed Plus {Library.Version}`,
-	SubTitle = "by Lamduck2005",
+local Library = loadstring(game:HttpGet("https://github.com/perfectusmim1/Fluent/releases/latest/download/Fluent.luau"))()
+local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/Fluent/main/Addons/SaveManager.luau"))()
+local InterfaceManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/Fluent/main/Addons/InterfaceManager.luau"))()
+local ExtraSetting = loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/Fluent/main/Addons/ExtraSetting.luau"))()
+
+local Window = Library:Window({
+	Title = `Fluent {Library.Version}`,
+	SubTitle = "by Perfectus",
 	TabWidth = 160,
-	Size = UDim2.fromOffset(830, 525),
+	Size = UDim2.fromOffset(580, 460),
 	Resize = true,
 	Acrylic = true,
 	Theme = "Vynixu",
@@ -15,22 +15,22 @@ local Window = Library:Window{
 	HideButton = true,
 	Transparency = false,
 
-	-- Key system (active: Mode 1 - static key. Password: "fluent")
+	-- Mode 1: Static key (uncomment to enable)
 	-- KeySystem = {
-	-- 	Title = "Fluent Renewed",
+	-- 	Title = "Fluent Key System",
 	-- 	Note = "Enter your key to continue.",
 	-- 	SaveKey = true,
 	-- 	Key = "fluent",
-	-- 	URL = "https://github.com/lamduck2005/Fluent-Renewed-Plus",
+	-- 	URL = "https://github.com/perfectusmim1/Fluent",
 	-- 	Thumbnail = {
 	-- 		Image = "rbxassetid://8992230677",
 	-- 		Title = "Fluent",
 	-- 	},
 	-- },
 
-	-- Mode 2: Custom validator (comment Mode 1 above, uncomment this)
+	-- Mode 2: Custom validator (uncomment to enable)
 	-- KeySystem = {
-	-- 	Title = "Fluent Renewed",
+	-- 	Title = "Fluent Key System",
 	-- 	Note = "Enter the secret password.",
 	-- 	SaveKey = true,
 	-- 	KeyValidator = function(key)
@@ -38,360 +38,276 @@ local Window = Library:Window{
 	-- 	end,
 	-- },
 
-	-- Mode 3: API services (comment Mode 1 above, uncomment this + fill your credentials)
-	KeySystem = {
-		Title = "Fluent Renewed",
-		Note = "24 hour key, access all scripts!",
-		SaveKey = true,
-		-- Thumbnail = {
-		-- 	Image = "rbxassetid://8992230677",
-		-- 	Title = "Premium",
-		-- },
-		API = {
-			{ Type = "platoboost", ServiceId = "your-service-id", Secret = "your-secret" },
-			{ Type = "pandadevelopment", ServiceId = "your-service-id" },
-			{ Type = "luarmor", ScriptId = "your-script-id", Discord = "discord.gg/..." },
-			{ Type = "junkiedevelopment", ServiceId = "your-service-id", ApiKey = "your-api-key", Provider = "your-provider" },
-		},
-	},
-}
+	-- Mode 3: API services (uncomment and fill your credentials)
+	-- KeySystem = {
+	-- 	Title = "Fluent Key System",
+	-- 	Note = "Choose a gateway to get your key.",
+	-- 	SaveKey = true,
+	-- 	AllowWhitelist = true,
+	-- 	API = {
+	-- 		{ Type = "platoboost", ServiceId = "your-service-id", Secret = "your-secret" },
+	-- 		{ Type = "pandadevelopment", ServiceId = "your-service-id" },
+	-- 		{ Type = "luarmor", ScriptId = "your-script-id" },
+	-- 		{ Type = "junkiedevelopment", ServiceId = "your-service-id", ApiKey = "your-api-key", Provider = "your-provider" },
+	-- 	},
+	-- },
+})
 
-
--- Fluent Renewed provides ALL 1544 Lucide 0.469.0 https://lucide.dev/icons/ Icons and ALL 9072 Phosphor 2.1.0 https://phosphoricons.com/ Icons for the tabs, icons are optional
+-- Fluent includes Lucide 0.469.0 (1,544 icons) and Phosphor 2.1.0 (9,072 icons).
 local Tabs = {
-    Main = Window:CreateTab{
-        Title = "Main",
-        Icon = "phosphor-users-bold"
-    },
-    Settings = Window:CreateTab{
-        Title = "Settings",
-        Icon = "settings"
-    },
-    SubTabs = Window:CreateTab{
-        Title = "SubTabs",
-        Icon = "layers"
-    },
-    Extra = Window:CreateTab{
-        Title = "Extra",
-        Icon = "settings"
-    }
+	Main = Window:CreateTab({
+		Title = "Main",
+		Icon = "phosphor-users-bold",
+	}),
+	SubTabs = Window:CreateTab({
+		Title = "SubTabs",
+		Icon = "layers",
+	}),
+	Extra = Window:CreateTab({
+		Title = "Extra",
+		Icon = "wrench",
+	}),
+	Settings = Window:CreateTab({
+		Title = "Settings",
+		Icon = "settings",
+	}),
 }
 
--- Create SubTabBar inside Main Tab
+local Options = Library.Options
+
+-- SubTabBar inside Main tab
 local SubTabContainers = Tabs.Main:AddSubTabBar({
-    SubTabs = { "SubTab A", "SubTab B", "SubTab C" },
-    Default = "SubTab A",
+	SubTabs = { "SubTab A", "SubTab B", "SubTab C" },
+	Default = "SubTab A",
 })
 
 SubTabContainers["SubTab A"]:AddToggle("Toggle_A1", { Title = "Example Toggle A1", Default = false })
 SubTabContainers["SubTab B"]:AddToggle("Toggle_B1", { Title = "Example Toggle B1", Default = false })
 SubTabContainers["SubTab C"]:AddToggle("Toggle_C1", { Title = "Example Toggle C1", Default = false })
 
--- Setup SubTabs demo with Sections, Toggles, and Buttons
+-- SubTabBar with Sections inside SubTabs tab
 local DemoContainers = Tabs.SubTabs:AddSubTabBar({
-    SubTabs = { "Tab 1", "Tab 2", "Tab 3" },
-    Default = "Tab 1",
+	SubTabs = { "Tab 1", "Tab 2", "Tab 3" },
+	Default = "Tab 1",
 })
 
 for _, tabName in ipairs({ "Tab 1", "Tab 2", "Tab 3" }) do
-    local container = DemoContainers[tabName]
-    local key = tabName:gsub(" ", "")
-    
-    local section = container:AddSection(tabName .. " Group")
-    
-    section:AddToggle("Toggle_Demo" .. key, {
-        Title = "Option for " .. tabName,
-        Default = false
-    })
-    
-    section:AddButton({
-        Title = "Run Test",
-        Callback = function()
-            print("Running test for " .. tabName)
-        end
-    })
+	local container = DemoContainers[tabName]
+	local key = tabName:gsub(" ", "")
+	local section = container:AddSection(tabName .. " Group")
+
+	section:AddToggle("Toggle_Demo" .. key, {
+		Title = "Option for " .. tabName,
+		Default = false,
+	})
+
+	section:AddButton({
+		Title = "Run Test",
+		Callback = function()
+			print("Running test for " .. tabName)
+		end,
+	})
 end
 
-local Options = Library.Options
-
-Library:Notify{
-    Title = "Notification",
-    Content = "This is a notification",
-    SubContent = "SubContent", -- Optional
-    Duration = 5 -- Set to nil to make the notification not disappear
-}
-
-local Paragraph = Tabs.Main:CreateParagraph("Paragraph", {
-    Title = "Paragraph",
-    Content = "This is a paragraph.\nSecond line!"
+Library:Notify({
+	Title = "Fluent",
+	Content = "The script has been loaded.",
+	SubContent = "by Perfectus",
+	Duration = 5,
 })
 
-print(Paragraph.Value)
+local MainSection = Tabs.Main:AddSection("Elements")
+
+local Paragraph = MainSection:AddParagraph("Paragraph", {
+	Title = "Paragraph",
+	Content = "This is a paragraph.\nSecond line!",
+})
 
 Paragraph:SetValue("This paragraph text is changed!")
 
-print(Paragraph.Value)
-
-Tabs.Main:CreateParagraph("Aligned Paragraph", {
-    Title = "Paragraph",
-    Content = "This is a paragraph with a center alignment!",
-    TitleAlignment = "Middle",
-    ContentAlignment = Enum.TextXAlignment.Center
+MainSection:AddParagraph("AlignedParagraph", {
+	Title = "Aligned Paragraph",
+	Content = "This is a paragraph with center alignment!",
+	TitleAlignment = "Middle",
+	ContentAlignment = Enum.TextXAlignment.Center,
 })
 
-Tabs.Main:CreateButton{
-    Title = "Button",
-    Description = "Very important button",
-    Callback = function()
-        Window:Dialog{
-            Title = "Title",
-            Content = "This is a dialog",
-            Buttons = {
-                {
-                    Title = "Confirm",
-                    Callback = function()
-                        print("Confirmed the dialog.")
-                    end
-                },
-                {
-                    Title = "Cancel",
-                    Callback = function()
-                        print("Cancelled the dialog.")
-                    end
-                }
-            }
-        }
-    end
-}
+MainSection:AddDivider()
+MainSection:AddSpace({ Columns = 1 })
 
-local Toggle = Tabs.Main:CreateToggle("MyToggle", {Title = "Toggle", Default = false })
+MainSection:AddButton({
+	Title = "Dialog Button",
+	Description = "Opens a confirmation dialog",
+	Callback = function()
+		Window:Dialog({
+			Title = "Title",
+			Content = "This is a dialog.",
+			Buttons = {
+				{
+					Title = "Confirm",
+					Callback = function()
+						print("Confirmed the dialog.")
+					end,
+				},
+				{
+					Title = "Cancel",
+					Callback = function()
+						print("Cancelled the dialog.")
+					end,
+				},
+			},
+		})
+	end,
+})
+
+MainSection:AddButton({
+	Title = "Confirm Action",
+	Description = "Uses built-in Confirm dialog",
+	Confirm = "Are you sure you want to run this action?",
+	Callback = function()
+		print("Confirmed action!")
+	end,
+})
+
+local Toggle = MainSection:AddToggle("MyToggle", {
+	Title = "Toggle",
+	Description = "Standard toggle with embedded keybind",
+	Default = false,
+})
 
 Toggle:OnChanged(function()
-    print("Toggle changed:", Options.MyToggle.Value)
+	print("Toggle changed:", Options.MyToggle.Value)
 end)
 
-Options.MyToggle:SetValue(false)
-
-local Slider = Tabs.Main:CreateSlider("Slider", {
-    Title = "Slider",
-    Description = "This is a slider",
-    Default = 2,
-    Min = 0,
-    Max = 5,
-    Rounding = 1,
-    Callback = function(Value)
-        print("Slider was changed:", Value)
-    end
+Toggle:Keybind("MyToggleKeybind", {
+	Title = "Toggle Keybind",
+	Mode = "Toggle",
+	Default = "F",
 })
 
-Slider:OnChanged(function(Value)
-    print("Slider changed:", Value)
-end)
+local Slider = MainSection:AddSlider("Slider", {
+	Title = "Slider",
+	Description = "This is a slider",
+	Default = 2,
+	Min = 0,
+	Max = 5,
+	Rounding = 1,
+	Callback = function(Value)
+		print("Slider changed:", Value)
+	end,
+})
 
 Slider:SetValue(3)
 
-local Dropdown = Tabs.Main:CreateDropdown("Dropdown", {
-    Title = "Dropdown",
-    Values = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen"},
-    Multi = false,
-    Default = 1,
+local Dropdown = MainSection:AddDropdown("Dropdown", {
+	Title = "Dropdown",
+	Values = { "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten" },
+	Multi = false,
+	Default = 1,
 })
 
 Dropdown:SetValue("four")
-
 Dropdown:OnChanged(function(Value)
-    print("Dropdown changed:", Value)
+	print("Dropdown changed:", Value)
 end)
 
-local MultiDropdown = Tabs.Main:CreateDropdown("MultiDropdown", {
-    Title = "Dropdown",
-    Description = "You can select multiple values.",
-    Values = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen"},
-    Multi = true,
-    Default = {"seven", "twelve"},
+local MultiDropdown = MainSection:AddDropdown("MultiDropdown", {
+	Title = "Multi Dropdown",
+	Description = "You can select multiple values.",
+	Values = { "one", "two", "three", "four", "five", "six", "seven" },
+	Multi = true,
+	Default = { "two", "five" },
 })
-
-MultiDropdown:SetValue{
-    three = true,
-    five = true,
-    seven = false
-}
-
-MultiDropdown:SetValues{"fifteen", "sixteen", "seventeen"}
 
 MultiDropdown:OnChanged(function(Value)
-    local Values = {}
-    for Value, State in next, Value do
-        Values[#Values + 1] = Value
-    end
-    print("Mutlidropdown changed:", table.concat(Values, ", "))
+	local Values = {}
+	for val, state in next, Value do
+		if state then
+			Values[#Values + 1] = tostring(val)
+		end
+	end
+	print("MultiDropdown changed:", table.concat(Values, ", "))
 end)
 
-local MultiInstanceDropdown = Tabs.Main:CreateDropdown("MultiInstanceDropdown", {
-    Title = "Instance Dropdown",
-    Description = "You can select multiple values and any instance or any other value!",
-    Values = {workspace, 5, Enum.JoinSource, Enum.MarketplaceBulkPurchasePromptStatus.Error},
-    Multi = true,
-    Default = {workspace},
-})
-
-MultiInstanceDropdown:OnChanged(function(Value)
-    local Values = {}
-    for Value, State in next, Value do
-        Values[#Values + 1] = typeof(Value)
-    end
-    print("Mutlidropdown with instance selection changed:", table.concat(Values, ", "))
-end)
-
-local SearchableDropdown = Tabs.Main:CreateDropdown("SearchableDropdown", {
-    Title = "Searchable Dropdown (Focus)",
-    Description = "Automatically focuses the search box when opened.",
-    Values = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen"},
-    Multi = false,
-    Searchable = true,
-    FocusSearch = true,
-    Default = 1,
+local SearchableDropdown = MainSection:AddDropdown("SearchableDropdown", {
+	Title = "Searchable Dropdown",
+	Description = "Automatically focuses the search box when opened.",
+	Values = { "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten" },
+	Multi = false,
+	Searchable = true,
+	FocusSearch = true,
+	Default = 1,
 })
 
 SearchableDropdown:OnChanged(function(Value)
-    print("SearchableDropdown changed:", Value)
+	print("SearchableDropdown changed:", Value)
 end)
 
-local Colorpicker = Tabs.Main:CreateColorpicker("Colorpicker", {
-    Title = "Colorpicker",
-    Default = Color3.fromRGB(96, 205, 255)
+local Colorpicker = MainSection:AddColorpicker("Colorpicker", {
+	Title = "Colorpicker",
+	Default = Color3.fromRGB(96, 205, 255),
 })
 
 Colorpicker:OnChanged(function()
-    print("Colorpicker changed:", Colorpicker.Value)
+	print("Colorpicker changed:", Colorpicker.Value)
 end)
 
-Colorpicker:SetValueRGB(Color3.fromRGB(0, 255, 140))
-
-local TColorpicker = Tabs.Main:CreateColorpicker("TransparencyColorpicker", {
-    Title = "Colorpicker",
-    Description = "but you can change the transparency.",
-    Transparency = 0,
-    Default = Color3.fromRGB(96, 205, 255)
+local TColorpicker = MainSection:AddColorpicker("TransparencyColorpicker", {
+	Title = "Colorpicker (Transparency)",
+	Description = "Supports alpha channel and live updates.",
+	Transparency = 0,
+	UpdateOnChange = true,
+	Default = Color3.fromRGB(96, 205, 255),
 })
 
 TColorpicker:OnChanged(function()
-    print(
-        "TColorpicker changed:", TColorpicker.Value,
-        "Transparency:", TColorpicker.Transparency
-    )
+	print("TColorpicker changed:", TColorpicker.Value, "Transparency:", TColorpicker.Transparency)
 end)
 
-local Keybind = Tabs.Main:CreateKeybind("Keybind", {
-    Title = "KeyBind",
-    Mode = "Toggle", -- Always, Toggle, Hold
-    Default = "LeftControl", -- String as the name of the keybind (MB1, MB2 for mouse buttons)
-
-    -- Occurs when the keybind is clicked, Value is `true`/`false`
-    Callback = function(Value)
-        print("Keybind clicked!", Value)
-    end,
-
-    -- Occurs when the keybind itself is changed, `New` is a KeyCode Enum OR a UserInputType Enum
-    ChangedCallback = function(New)
-        print("Keybind changed!", New)
-    end
+local Keybind = MainSection:AddKeybind("Keybind", {
+	Title = "Keybind",
+	Mode = "Toggle",
+	Default = "LeftControl",
+	Callback = function(Value)
+		print("Keybind clicked:", Value)
+	end,
+	ChangedCallback = function(New)
+		print("Keybind changed:", New)
+	end,
 })
 
--- OnClick is only fired when you press the keybind and the mode is Toggle
--- Otherwise, you will have to use Keybind:GetState()
-Keybind:OnClick(function()
-    print("Keybind clicked:", Keybind:GetState())
-end)
+Keybind:SetValue("MB2", "Toggle")
 
-Keybind:OnChanged(function()
-    print("Keybind changed:", Keybind.Value)
-end)
-
-task.spawn(function()
-    while true do
-        wait(1)
-
-        -- example for checking if a keybind is being pressed
-        local state = Keybind:GetState()
-        if state then
-            print("Keybind is being held down")
-        end
-
-        if Library.Unloaded then break end
-    end
-end)
-
-Keybind:SetValue("MB2", "Toggle") -- Sets keybind to MB2, mode to Hold
-
-local Input = Tabs.Main:CreateInput("Input", {
-    Title = "Input",
-    Default = "Default",
-    Placeholder = "Placeholder",
-    Numeric = false, -- Only allows numbers
-    Finished = false, -- Only calls callback when you press enter
-    Callback = function(Value)
-        print("Input changed:", Value)
-    end
+local Input = MainSection:AddInput("Input", {
+	Title = "Input",
+	Default = "Default",
+	Placeholder = "Type here...",
+	Numeric = false,
+	Finished = false,
+	MaxLength = 64,
+	Callback = function(Value)
+		print("Input changed:", Value)
+	end,
 })
 
 Input:OnChanged(function()
-    print("Input updated:", Input.Value)
+	print("Input updated:", Input.Value)
 end)
 
-Tabs.Main:CreateButton{
-    Title = "Really Really big Dropdown",
-    Description = "",
-    Callback = function()
-        local Values = {}
-
-        for i = 1, 1000 do
-            Values[i] = i
-        end
-
-        Tabs.Main:AddDropdown("BIGDropdown", {
-            Title = "Big Dropdown",
-            Values = Values,
-            Multi = false,
-            Default = 1,
-        })
-    end
-}
-
--- Addons:
--- SaveManager (Allows you to have a configuration system)
--- InterfaceManager (Allows you to have a interface managment system)
-
--- Hand the library over to our managers
+-- Addons setup
 SaveManager:SetLibrary(Library)
 InterfaceManager:SetLibrary(Library)
 ExtraSetting:SetLibrary(Library)
 
--- Ignore keys that are used by ThemeManager.
--- (we dont want configs to save themes, do we?)
 SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({})
 
--- You can add indexes of elements the save manager should ignore
-SaveManager:SetIgnoreIndexes{}
+InterfaceManager:SetFolder("Perfectus")
+SaveManager:SetFolder("Perfectus/ExampleHub")
+ExtraSetting:SetFolder("Perfectus")
 
--- use case for doing it this way:
--- a script hub could have themes in a global folder
--- and game configs in a separate folder per game
-InterfaceManager:SetFolder("FluentScriptHub")
-SaveManager:SetFolder("FluentScriptHub/specific-game")
-ExtraSetting:SetFolder("FluentScriptHub")
-
--- ExtraSetting.Links = {
---     { Title = "Join Discord", Description = "Community & Updates", Url = "https://discord.gg/N3uxkAHYtM" },
--- }
--- ExtraSetting:SetRandomNotify({
---     Interval = { Min = 300, Max = 600 }, -- Random between 5 to 10 minutes
---     Messages = {
---         { Title = "Discord Community", Content = "Join our Discord server for updates and support!" },
---         { Title = "Found a Bug?", Content = "Please report any bugs to our team on Discord." },
---     }
--- })
-ExtraSetting.AutoExecuteUrl = "https://raw.githubusercontent.com/DarkNetworks/Infinite-Yield/main/latest.lua"
+-- Optional: set your own script URL for Auto Execute on teleport/rejoin
+-- ExtraSetting.AutoExecuteUrl = "https://raw.githubusercontent.com/perfectusmim1/Fluent/main/Example.luau"
 
 InterfaceManager:BuildInterfaceSection(Tabs.Settings)
 SaveManager:BuildConfigSection(Tabs.Settings)
@@ -400,19 +316,11 @@ ExtraSetting:BuildExtraSection(Tabs.Extra)
 ExtraSetting:SetAFKInfo("Players", function()
 	return "Players online", #game:GetService("Players"):GetPlayers()
 end)
+
 ExtraSetting:SetAFKInfo("Game", function()
 	return "Place ID", game.PlaceId
 end)
 
-
 Window:SelectTab(1)
 
-Library:Notify{
-    Title = "Fluent",
-    Content = "The script has been loaded.",
-    Duration = 8
-}
-
--- You can use the SaveManager:LoadAutoloadConfig() to load a config
--- which has been marked to be one that auto loads!
 SaveManager:LoadAutoloadConfig()

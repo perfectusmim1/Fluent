@@ -64,7 +64,7 @@ local SharedTable = shared or _G or (getgenv and getgenv()) or getfenv(1)
 local New = Creator.New
 
 local BaseContainer = New("ScreenGui", {
-	Name = "Fluent Renewed Base GUI"
+	Name = "Fluent Base GUI"
 })
 
 BaseContainer.Parent = (function() -- https://github.com/Pepsied-5229/Pepsi-UI-Library/blob/main/Pepsi-UI-Library.lua#L503
@@ -111,7 +111,7 @@ BaseContainer.Parent = (function() -- https://github.com/Pepsied-5229/Pepsi-UI-L
 	return error("Seriously bad engine. Can't find a place to store the GUI. Robust code can't help this much incompetence.", 0)
 end)()
 
-SharedTable.FluentRenewed = SharedTable.FluentRenewed or {}
+SharedTable.Fluent = SharedTable.Fluent or {}
 
 NotificationModule:Init(BaseContainer)
 
@@ -296,7 +296,7 @@ function Library:Window(Config: {
 	if not Config.Title then
 		local Success, Game_Info = pcall(MarketplaceService.GetProductInfo, MarketplaceService, game.PlaceId)
 		
-		Config.Title = Success and Game_Info.Name or "Fluent Renewed"
+		Config.Title = Success and Game_Info.Name or "Fluent"
 	end
 
 	Config.Size = if typeof(Config.Size) == "UDim2" then Config.Size else UDim2.fromOffset(470, 300)
@@ -448,7 +448,7 @@ function Library:Window(Config: {
 		MinSize = Config.MinSize,
 
 		Title = Config.Title,
-		SubTitle = Config.SubTitle or "Made with Fluent Renewed Plus",
+		SubTitle = Config.SubTitle or "by Perfectus",
 
 		TabWidth = Config.TabWidth or 160,
 		Mobile = Config.Mobile or {
@@ -460,7 +460,7 @@ function Library:Window(Config: {
 		HideButton = Config.HideButton,
 	}
 
-	BaseContainer.Name = `FluentRenewed_{Config.Title}`
+	BaseContainer.Name = `Fluent_{Config.Title}`
 
 	Library.CreatedWindow = Window
 	Library:ToggleTransparency(Library.Transparency)

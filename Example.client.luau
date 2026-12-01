@@ -1,8 +1,8 @@
 local Library = require(game:GetService("ReplicatedStorage"):WaitForChild("Fluent"):WaitForChild("MainModule"))
 
 local Window = Library:Window {
-    Title = `Fluent Renewed Plus {Library.Version}`,
-    SubTitle = "by Lamduck2005",
+    Title = `Fluent {Library.Version}`,
+    SubTitle = "by Perfectus",
     TabWidth = 160,
     Size = UDim2.fromOffset(1200, 600),
     Resize = true,
@@ -12,22 +12,22 @@ local Window = Library:Window {
     HideButton = true,
     Transparency = false,
 
-    -- Key system (active: Mode 1 - static key. Password: "fluent")
+    -- Mode 1: Static key
     -- KeySystem = {
-    -- 	Title = "Fluent Renewed",
+    -- 	Title = "Fluent Key System",
     -- 	Note = "Enter your key to continue.",
     -- 	SaveKey = true,
     -- 	Key = "fluent",
-    -- 	URL = "https://github.com/lamduck2005/Fluent-Renewed-Plus",
+    -- 	URL = "https://github.com/perfectusmim1/Fluent",
     -- 	Thumbnail = {
     -- 		Image = "rbxassetid://8992230677",
     -- 		Title = "Fluent",
     -- 	},
     -- },
 
-    -- Mode 2: Custom validator (comment Mode 1 above, uncomment this)
+    -- Mode 2: Custom validator
     -- KeySystem = {
-    -- 	Title = "Fluent Renewed",
+    -- 	Title = "Fluent Key System",
     -- 	Note = "Enter the secret password.",
     -- 	SaveKey = true,
     -- 	KeyValidator = function(key)
@@ -35,19 +35,15 @@ local Window = Library:Window {
     -- 	end,
     -- },
 
-    -- Mode 3: API services (comment Mode 1 above, uncomment this + fill your credentials)
+    -- Mode 3: API services
     -- KeySystem = {
-    -- 	Title = "Fluent Renewed Plus",
+    -- 	Title = "Fluent Key System",
     -- 	Note = "24 hour key, access all scripts!",
     -- 	SaveKey = true,
-    -- 	Thumbnail = {
-    -- 		Image = "rbxassetid://8992230677",
-    -- 		Title = "Premium",
-    -- 	},
     -- 	API = {
     -- 		{ Type = "platoboost", ServiceId = "your-service-id", Secret = "your-secret" },
     -- 		{ Type = "pandadevelopment", ServiceId = "your-service-id" },
-    -- 		{ Type = "luarmor", ScriptId = "your-script-id", Discord = "discord.gg/..." },
+    -- 		{ Type = "luarmor", ScriptId = "your-script-id" },
     -- 		{ Type = "junkiedevelopment", ServiceId = "your-service-id", ApiKey = "your-api-key", Provider = "your-provider" },
     -- 	},
     -- },

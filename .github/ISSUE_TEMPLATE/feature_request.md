@@ -1,9 +1,9 @@
 ---
 name: Feature request
-about: Suggest an idea for Fluent Renewed
+about: Suggest an idea for Fluent
 title: ''
 labels: enhancement
-assignees: ActualMasterOogway
+assignees: perfectusmim1
 
 ---
 

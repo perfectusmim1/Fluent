@@ -1,41 +1,24 @@
-# Fluent Renewed Plus
+# Fluent Documentation
 
-Fluent Renewed Plus is a modern, customizable Roblox GUI library with an extensive range of UI elements, 61 themes, over 10,000 icons, a built-in key system, acrylic blur effects, and powerful addons for configuration management and utility features.
+**Fluent** is a modern, customizable Roblox UI library by **Perfectus** with 11 element types, 58 built-in themes, 10,616 icons, a multi-mode key system, acrylic blur effects, mobile support, and configuration/utility addons.
+
+---
 
 ## Features
 
-- Modern design with smooth spring animations
-- 10 UI element types: Button, Toggle, Slider, Dropdown, Colorpicker, Keybind, Input, Paragraph, Divider, Space
-- 61 built-in themes
-- Over 10,000 icons (Lucide 0.469.0 + Phosphor 2.1.0)
-- Acrylic frosted glass blur effect
-- Glass transparency mode
-- Floating minimize button (draggable, customizable)
-- Window resizing
-- Built-in key system with 3 validation modes and 4 API services
-- Notification system with buttons and sounds
-- Dialog system
-- Addons: SaveManager, InterfaceManager, ExtraSetting
-- Mobile support
-- Strict Luau types
-
-## Differences From Original Fluent
-
-- 61 themes instead of 6 (default: Vynixu)
-- Key system with 3 modes: static key, custom validator, API services (Platoboost, PandaDevelopment, Luarmor, JunkieDevelopment)
-- Floating minimize button with drag support and customizable icon/size
-- Window resizing option
-- Glass transparency option
-- Mobile configuration support
-- ExtraSetting addon: AFK mode, FPS overlay/boost, anti-AFK, auto rejoin
-- Over 10,000 icons (original: ~900)
-- Dropdown: searchable, multi-select with any value type, AllowNull, AutoDeselect
-- Colorpicker: UpdateOnChange for live preview
-- Input: MaxLength, ClearOnFocusLost
-- Toggle: embedded Keybind inside toggle row
-- Paragraph: TitleAlignment, ContentAlignment
-- Acrylic: uses DepthOfFieldEffect (more reliable)
-- Lune build system for compilation and publishing
+- Smooth spring animations (Flipper + TweenService) with window intro/outro transitions
+- 11 UI elements: `Button`, `Toggle`, `Slider`, `Dropdown`, `Colorpicker`, `Keybind`, `Input`, `Paragraph`, `Divider`, `Space`, `SubTabBar`
+- 58 built-in themes (default: `"Vynixu"`)
+- 10,616 icons: Lucide 0.469.0 (1,544) + Phosphor 2.1.0 (9,072)
+- Acrylic frosted glass blur (`DepthOfFieldEffect`) & glass transparency mode
+- Floating draggable minimize button (hold 3 seconds to reset window position and size)
+- Bottom drag pill and bottom-right resize handle (`Resize = true`)
+- Built-in key system with 3 validation modes, `AllowWhitelist`, and 4 API service integrations
+- Notification system with buttons and custom sounds
+- Modal dialog system with optional `Yield = true`
+- Addons: `SaveManager`, `InterfaceManager`, `ExtraSetting`
+- PC, Console, and Mobile layout support
+- Lune build pipeline (`Distribution/Fluent.luau` & `Distribution/Fluent.rbxm`)
 
 ---
 
@@ -44,14 +27,23 @@ Fluent Renewed Plus is a modern, customizable Roblox GUI library with an extensi
 ## Loadstring (Executor)
 
 ```lua
-local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+local Fluent = loadstring(game:HttpGet("https://github.com/perfectusmim1/Fluent/releases/latest/download/Fluent.luau"))()
+local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/Fluent/main/Addons/SaveManager.luau"))()
+local InterfaceManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/Fluent/main/Addons/InterfaceManager.luau"))()
+local ExtraSetting = loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/Fluent/main/Addons/ExtraSetting.luau"))()
+```
+
+Latest CI build from the `builds` branch:
+
+```lua
+local Fluent = loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/Fluent/builds/Fluent.luau"))()
 ```
 
 ## Wally (Roblox Studio)
 
 ```toml
 [dependencies]
-Fluent = "dawid-scripts/fluent@1.0.5"
+Fluent = "perfectus/fluent@1.0.5"
 ```
 
 ---
@@ -59,31 +51,33 @@ Fluent = "dawid-scripts/fluent@1.0.5"
 # Quick Start
 
 ```lua
-local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+local Fluent = loadstring(game:HttpGet("https://github.com/perfectusmim1/Fluent/releases/latest/download/Fluent.luau"))()
 
 local Window = Fluent:CreateWindow({
-    Title = "My Script",
-    SubTitle = "by me",
-    TabWidth = 160,
-    Size = UDim2.fromOffset(470, 380),
-    Acrylic = false,
-    Theme = "Vynixu",
-    MinimizeKey = Enum.KeyCode.RightControl
+	Title = "My Script",
+	SubTitle = "by Perfectus",
+	TabWidth = 160,
+	Size = UDim2.fromOffset(580, 460),
+	Resize = true,
+	Acrylic = false,
+	Theme = "Vynixu",
+	MinimizeKey = Enum.KeyCode.RightControl,
+	HideButton = true,
 })
 
 local Tabs = {
-    Main = Window:AddTab({ Title = "Main", Icon = "home" }),
-    Settings = Window:AddTab({ Title = "Settings", Icon = "settings" })
+	Main = Window:AddTab({ Title = "Main", Icon = "home" }),
+	Settings = Window:AddTab({ Title = "Settings", Icon = "settings" }),
 }
 
 local Options = Fluent.Options
 
 Tabs.Main:AddButton({
-    Title = "Hello",
-    Description = "Click me",
-    Callback = function()
-        print("Hello, world!")
-    end
+	Title = "Hello",
+	Description = "Click me",
+	Callback = function()
+		print("Hello from Fluent!")
+	end,
 })
 
 Window:SelectTab(1)
@@ -97,74 +91,81 @@ Window:SelectTab(1)
 local Window = Fluent:CreateWindow(Config)
 ```
 
-`Fluent:CreateWindow()` / `Fluent:Window()` / `Fluent:AddWindow()` can only be called once.
+`Fluent:CreateWindow()`, `Fluent:Window()`, and `Fluent:AddWindow()` are aliases and can only be called once per instance.
 
 ## Window Config
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| Title | string? | Game name | Window title text |
-| SubTitle | string? | "Made with Fluent Renewed Plus" | Subtitle below title |
-| TabWidth | number? | 160 | Width of the tab selector panel |
-| Size | UDim2? | UDim2.fromOffset(470, 300) | Initial window size |
-| MinSize | Vector2? | Vector2.new(470, 300) | Minimum window size (when resizable) |
-| Resize | boolean? | false | Enable window resizing via bottom-right handle |
-| MinimizeKey | Enum.KeyCode? | RightControl | Key to toggle minimize |
-| Acrylic | boolean? | false | Enable acrylic blur effect (DepthOfField) |
-| Theme | string? | "Vynixu" | Initial theme name |
-| Mobile | table? | -- | Mobile-specific configuration |
-| HideButton | boolean? | nil | Show hide button. `nil` = auto (mobile only), `true` = always, `false` = hidden |
-| Transparency | boolean? | false | Enable glass transparency effect |
-| KeySystem | table? | -- | Key system config (omit to skip) |
-| KeyFolder | string? | "FluentTemp" | Folder for saved key files |
+| `Title` | `string?` | Game name or `"Fluent"` | Window title text |
+| `SubTitle` | `string?` | `"by Perfectus"` | Subtitle beside title |
+| `TabWidth` | `number?` | `160` | Width of the tab sidebar |
+| `Size` | `UDim2?` | `UDim2.fromOffset(470, 300)` | Initial window size |
+| `MinSize` | `Vector2?` | `Vector2.new(470, 300)` | Minimum window size when resizing |
+| `Resize` | `boolean?` | `false` | Scales window proportionally (`1920x1080`) and enables bottom-right resize handle |
+| `MinimizeKey` | `Enum.KeyCode \| string?` | `Enum.KeyCode.RightControl` | Key to toggle window visibility |
+| `Acrylic` | `boolean?` | `false` | Enable acrylic blur effect (`DepthOfFieldEffect`) |
+| `Theme` | `string?` | `"Vynixu"` | Initial theme name |
+| `Transparency` | `boolean?` | `false` | Enable glass transparency effect (`0.35` background transparency) |
+| `Mobile` | `table?` | Auto eye icon + `45x45` | Floating button config (`{ GetIcon, Size }`) |
+| `HideButton` | `boolean?` | `nil` | `nil` = mobile only, `true` = always visible, `false` = hidden |
+| `KeySystem` | `table?` | `nil` | Key system configuration (omit to disable) |
+| `KeyFolder` | `string?` | `"FluentTemp"` | Folder for saved key files |
 
 ### Mobile Config
 
 | Option | Type | Description |
 |---|---|---|
-| GetIcon | function | Function returning icon image data |
-| Size | number | Icon size |
+| `GetIcon` | `(IsMinimized: boolean) -> { Image: string, ImageRectOffset: Vector2, ImageRectSize: Vector2 }` | Returns floating button icon data |
+| `Size` | `UDim2` | Floating button size (e.g. `UDim2.fromOffset(45, 45)`) |
+
+---
 
 ## Key System Config
 
-Include a `KeySystem` table in the Window config to enable key validation.
+Include `KeySystem` in the Window config to require key verification before the main window opens.
 
 | Option | Type | Description |
 |---|---|---|
-| Title | string? | Dialog title (default: "Key System") |
-| Note | string? | Description text below the title |
-| SaveKey | boolean? | Save validated key to disk |
-| Key | string or {string}? | Static key(s) for validation (Mode 1) |
-| KeyValidator | function? | Custom validation function(key) (Mode 2) |
-| API | {table}? | List of API service configs (Mode 3) |
-| URL | string? | "Get Key" button link |
-| Thumbnail | table? | Side image: {Image, Width?, Title?} |
+| `Title` | `string?` | Popup title (default: `"Key System"`) |
+| `Note` | `string?` | Description text below the title |
+| `URL` | `string?` | `"Get Key"` button link (when not using `API`) |
+| `SaveKey` | `boolean?` | Persist validated key per HWID in `KeyFolder` |
+| `KeyFolder` | `string?` | Override folder for saved key file (default: `"FluentTemp"`) |
+| `AllowWhitelist` | `boolean?` | Auto-verify HWID against configured `API` services before showing dialog |
+| `Key` | `string \| {string}?` | Mode 1: static key or list of valid keys |
+| `KeyValidator` | `(string) -> boolean?` | Mode 2: custom validation callback |
+| `API` | `{table}?` | Mode 3: list of key provider configs |
+| `Thumbnail` | `table?` | Side image: `{ Image: string, Width?: number, Title?: string }` |
 
 ### API Service Config
 
-Each entry in the `API` table:
+Each entry in `KeySystem.API` accepts optional `Title` and `Icon` overrides alongside provider keys:
 
-| Service | Args |
+| `Type` | Required / Optional Fields |
 |---|---|
-| platoboost | {ServiceId, Secret} |
-| pandadevelopment | {ServiceId} |
-| luarmor | {ScriptId, Discord?} |
-| junkiedevelopment | {ServiceId, ApiKey, Provider} |
+| `platoboost` | `ServiceId`, `Secret`, `Title?`, `Icon?` |
+| `pandadevelopment` | `ServiceId`, `Title?`, `Icon?` |
+| `luarmor` | `ScriptId`, `Discord?`, `Title?`, `Icon?` |
+| `junkiedevelopment` | `ServiceId`, `ApiKey`, `Provider`, `Title?`, `Icon?` |
 
 ### Key System Example
 
 ```lua
 local Window = Fluent:CreateWindow({
-    Title = "My Script",
-    KeySystem = {
-        Key = {"key1", "key2"},
-        URL = "https://discord.gg/example",
-        SaveKey = true,
-        Thumbnail = {
-            Image = "rbxassetid://1234567890",
-            Title = "My Script"
-        }
-    }
+	Title = "My Script",
+	SubTitle = "by Perfectus",
+	KeySystem = {
+		Title = "Key System",
+		Note = "Enter your key to continue.",
+		Key = { "key1", "key2" },
+		URL = "https://github.com/perfectusmim1/Fluent",
+		SaveKey = true,
+		Thumbnail = {
+			Image = "rbxassetid://8992230677",
+			Title = "Fluent",
+		},
+	},
 })
 ```
 
@@ -176,51 +177,49 @@ local Window = Fluent:CreateWindow({
 
 | Property | Type | Description |
 |---|---|---|
-| Version | string | Library version ("1.0.5") |
-| Options | table | All created options/elements indexed by ID |
-| Themes | {string} | List of available theme names |
-| CreatedWindow | table or nil | The created Window object |
-| UIContainer | Instance | Parent container (CoreGui / PlayerGui) |
-| Utilities | table | Helper functions (Resize, Truncate, GetIcon, etc.) |
-| Connections | {RBXScriptSignal} | All active signal connections |
-| Unloaded | boolean | Whether the library was destroyed |
-| Loaded | boolean | Inverse of Unloaded |
-| Theme | string | Current theme name |
-| DialogOpen | boolean | Whether a dialog is currently open |
-| UseAcrylic | boolean | Was acrylic enabled at window creation |
-| Acrylic | boolean | Is acrylic currently active |
-| Transparency | boolean | Is glass transparency active |
-| MinimizeKey | Enum.KeyCode | Key to toggle minimize |
-| GUI | ScreenGui | The root ScreenGui instance |
-| OnUnload | Signal | Fired when the library is being destroyed |
-| PostUnload | Signal | Fired after the destroy animation completes |
-| ThemeChanged | Signal | Fired when the theme changes |
+| `Version` | `string` | Library version (`"1.0.5"`) |
+| `Options` | `table` | All registered elements indexed by `Idx` |
+| `Themes` | `{string}` | Available theme names |
+| `CreatedWindow` | `table?` | Active Window instance |
+| `UIContainer` | `Instance` | Resolved parent container (`gethui`, `CoreGui`, `PlayerGui`, or `StarterGui`) |
+| `Utilities` | `table` | Helpers (`Resize`, `Truncate`, `Round`, `GetIcon`, `Prettify`, `Clone`, `GetOS`) |
+| `Connections` | `{RBXScriptConnection}` | Tracked connections cleaned on unload |
+| `Unloaded` | `boolean` | `true` after `Fluent:Destroy()` |
+| `Loaded` | `boolean` | `true` while active |
+| `Theme` | `string` | Active theme name |
+| `DialogOpen` | `boolean` | Whether a modal dialog is open |
+| `UseAcrylic` | `boolean` | Whether acrylic was enabled at creation |
+| `Acrylic` | `boolean` | Current acrylic blur state |
+| `Transparency` | `boolean` | Current glass transparency state |
+| `MinimizeKey` | `Enum.KeyCode \| string` | Active minimize keybind |
+| `GUI` | `ScreenGui` | Root ScreenGui instance |
+| `OnUnload` | `Signal` | Fired when `Destroy()` starts |
+| `PostUnload` | `Signal` | Fired after destroy fade completes |
+| `ThemeChanged` | `Signal` | Fired with theme name when theme changes |
 
 ## Methods
 
 | Method | Arguments | Description |
 |---|---|---|
-| CreateWindow(Config) | Config: table | Create the main window |
-| Window(Config) | Config: table | Alias for CreateWindow |
-| AddWindow(Config) | Config: table | Alias for CreateWindow |
-| SetTheme(Name) | Name: string | Set the UI theme |
-| Destroy() | -- | Destroy the library with fade-out animation |
-| ToggleAcrylic(Value) | Value: boolean | Enable or disable acrylic blur |
-| ToggleTransparency(Value) | Value: boolean | Enable or disable glass transparency |
-| Notify(Config) | Config: table | Create a notification (returns object) |
-| SafeCallback(Function, ...) | fn, ...any | Execute callback with pcall error handling |
+| `CreateWindow(Config)` | `Config: table` | Create the main window (`Window` / `AddWindow` aliases) |
+| `SetTheme(Name)` | `Name: string` | Switch active theme |
+| `Destroy()` | `--` | Fade out and unload the library |
+| `ToggleAcrylic(Value)` | `Value: boolean` | Toggle acrylic blur |
+| `ToggleTransparency(Value)` | `Value: boolean` | Toggle glass transparency |
+| `Notify(Config)` | `Config: table` | Show a notification |
+| `SafeCallback(Function, ...)` | `fn, ...any` | Spawn callback with `pcall` and error notification |
 
 ## Utilities
 
 | Method | Signature | Description |
 |---|---|---|
-| Resize(X, Y) | (number, number) -> (number, number) | Scale coordinates from 1920x1080 reference |
-| Truncate(n, d, r) | (number, number?, boolean?) -> number | Truncate or round decimals |
-| Round(n, f) | (number, number?) -> number | Round to decimal places |
-| GetIcon(Name) | (string) -> {Image, ImageRectSize, ImageRectOffset} | Get icon image data by name |
-| Prettify(v) | (EnumItem or string or number) -> string or number | Format enums/values nicely |
-| Clone(v) | (any) -> (any, boolean) | Deep clone tables, instances, or functions |
-| GetOS() | () -> string | Detect OS: Windows, macOS, Mobile, Xbox, PlayStation, MetaHorizon |
+| `Resize(X, Y)` | `(number, number) -> (number, number)` | Scale pixel dimensions relative to `1920x1080` |
+| `Truncate(n, d, r)` | `(number, number?, boolean?) -> number` | Truncate or round decimals |
+| `Round(n, f)` | `(number, number?) -> number` | Round to `f` decimal places |
+| `GetIcon(Name)` | `(string) -> { Image, ImageRectSize, ImageRectOffset }?` | Lookup Lucide or Phosphor icon |
+| `Prettify(v)` | `(EnumItem \| string \| number) -> string \| number` | Format PascalCase / Enum names |
+| `Clone(v)` | `(any) -> (any, boolean)` | Deep clone tables, functions (`clonefunction`), or instances (`cloneref`) |
+| `GetOS()` | `() -> string` | Returns `"Windows"`, `"macOS"`, `"Mobile"`, `"Xbox"`, `"PlayStation"`, `"Console"`, `"MetaHorizon"`, or `"Unknown"` |
 
 ---
 
@@ -230,36 +229,28 @@ local Window = Fluent:CreateWindow({
 
 ```lua
 local Tabs = {
-    Main = Window:AddTab({ Title = "Main", Icon = "home" }),
-    Settings = Window:AddTab({ Title = "Settings", Icon = "settings" })
+	Main = Window:AddTab({ Title = "Main", Icon = "home" }),
+	Settings = Window:AddTab({ Title = "Settings", Icon = "settings" }),
 }
 ```
 
-Tab config:
-
-| Option | Type | Description |
-|---|---|---|
-| Title | string | Tab display name |
-| Icon | string? | Icon name (Lucide or Phosphor) |
+`Window:Tab`, `Window:AddTab`, and `Window:CreateTab` are aliases. Tab icons accept Lucide/Phosphor names, `rbxassetid://...`, or `rbxasset://...`.
 
 ## Selecting Tabs
 
 ```lua
-Window:SelectTab(1)       -- by index (1-based)
-Window:SelectTab(Tabs.Main)   -- by tab object
+Window:SelectTab(1)         -- by 1-based index
+Window:SelectTab(Tabs.Main) -- by tab object
 ```
 
 ## Creating Sections
 
-Sections group related elements under a header.
-
 ```lua
-local Section = Tabs.Main:AddSection("Section Name")
+local Section = Tabs.Main:AddSection("Farming")
 
--- Elements can be created directly on a section:
 Section:AddButton({
-    Title = "Button in Section",
-    Callback = function() end
+	Title = "Run Action",
+	Callback = function() end,
 })
 ```
 
@@ -267,606 +258,276 @@ Section:AddButton({
 
 # Elements
 
-All elements are created via `Tab:AddElementName("Id", Config)` or `Section:AddElementName("Id", Config)`.
-
-The `Id` string is used to access the element later via `Fluent.Options["Id"]`.
+Elements can be created on a `Tab`, `Section`, or `SubTabContainer` using `:Add<Element>(Id, Config)` or `:Create<Element>(Id, Config)`. Elements created with an `Id` are stored in `Fluent.Options[Id]`.
 
 ## Button
 
-A clickable button with a chevron icon.
-
 ```lua
-local Button = Tabs.Main:AddButton("MyButton", {
-    Title = "Click Me",
-    Description = "This button does something",
-    Callback = function()
-        print("Button clicked!")
-    end
+local Button = Tabs.Main:AddButton({
+	Title = "Click Me",
+	Description = "Runs a callback",
+	Confirm = "Are you sure you want to continue?", -- optional confirmation dialog
+	Callback = function()
+		print("Clicked!")
+	end,
 })
 ```
 
 | Option | Type | Description |
 |---|---|---|
-| Title | string | Button label |
-| Description | string? | Description text |
-| Confirm | string? | If provided, requires user confirmation via Dialog before running callback |
-| Callback | function | Fired on click |
+| `Title` | `string` | Button title |
+| `Description` | `string?` | Subtitle text |
+| `Confirm` | `string?` | Confirmation prompt shown in a dialog before running `Callback` |
+| `Callback` | `function` | Fired on click (or confirmation) |
 
 ## Toggle
 
-A toggle switch for boolean values.
-
 ```lua
 local Toggle = Tabs.Main:AddToggle("MyToggle", {
-    Title = "Toggle",
-    Description = "Toggle description",
-    Default = false,
-    Callback = function(state)
-        if state then
-            print("Toggle On")
-        else
-            print("Toggle Off")
-        end
-    end
+	Title = "Auto Farm",
+	Description = "Toggle description",
+	Default = false,
+	Confirm = "Enable Auto Farm?", -- optional confirmation when enabling
+	Callback = function(state)
+		print("Toggle:", state)
+	end,
 })
-```
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| Title | string | -- | Toggle label |
-| Description | string? | -- | Description text |
-| Default | boolean? | false | Initial state |
-| Confirm | string? | -- | If provided, requires user confirmation via Dialog before toggling to `true` |
-| Callback | function(boolean)? | -- | Fired on state change |
-
-### Methods
-
-```lua
-Toggle:SetValue(true)          -- Set state
-Toggle:OnChanged(function()    -- Listen for changes
-    print("Value:", Toggle.Value)
+Toggle:SetValue(true)
+Toggle:OnChanged(function(val)
+	print("Changed:", val)
 end)
 ```
 
 ### Embedded Keybind
 
-A keybind picker can be embedded inside a toggle row:
-
 ```lua
-local ToggleKeybind = Toggle:Keybind("ToggleKeybind", {
-    Title = "Keybind",
-    Mode = "Toggle",
-    Default = "LeftControl",
-    Callback = function(value)
-        print("Keybind state:", value)
-    end
+local ToggleKeybind = Toggle:Keybind("MyToggleKeybind", {
+	Title = "Keybind",
+	Mode = "Toggle",
+	Default = "LeftControl",
+	Callback = function(value)
+		print("Keybind toggled:", value)
+	end,
 })
 ```
 
 ## Slider
 
-A draggable slider with editable numeric input.
-
 ```lua
 local Slider = Tabs.Main:AddSlider("MySlider", {
-    Title = "Slider",
-    Description = "This is a slider",
-    Default = 2,
-    Min = 0,
-    Max = 5,
-    Rounding = 1,
-    Callback = function(Value)
-        print("Slider changed:", Value)
-    end
+	Title = "Speed",
+	Description = "Editable by dragging or typing",
+	Default = 2,
+	Min = 0,
+	Max = 10,
+	Rounding = 1,
+	Callback = function(value)
+		print("Slider:", value)
+	end,
 })
-```
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| Title | string | -- | Slider label |
-| Description | string? | -- | Description text |
-| Default | number? | 0 | Initial value |
-| Min | number? | 0 | Minimum value |
-| Max | number? | 100 | Maximum value |
-| Rounding | number? | 1 | Decimal places to round to |
-| Callback | function(number)? | -- | Fired on value change |
-
-### Methods
-
-```lua
-Slider:SetValue(3)              -- Set value (clamped and rounded)
-Slider:OnChanged(function(v)    -- Listen for changes
-    print("Value:", v)
-end)
+Slider:SetValue(5)
+Slider:OnChanged(function(value) end)
 ```
 
 ## Dropdown
 
-Single or multi-select dropdown with searchable options.
+Single or multi-select dropdown with search filtering, custom displayers, and support for any Lua value type.
 
 ```lua
 local Dropdown = Tabs.Main:AddDropdown("MyDropdown", {
-    Title = "Dropdown",
-    Description = "Select an option",
-    Values = {"one", "two", "three"},
-    Multi = false,
-    Default = 1,
-    Searchable = false,
+	Title = "Target",
+	Description = "Select one option",
+	Values = { "one", "two", "three" },
+	Multi = false,
+	Default = 1,
+	Searchable = true,
+	FocusSearch = true,
+	SearchPlaceholder = "Search...",
+	AutoDeselect = false,
+	AllowNull = false,
+	Callback = function(value)
+		print("Selected:", value)
+	end,
 })
 ```
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| Title | string | -- | Dropdown label |
-| Description | string? | -- | Description text |
-| Values | {any}? | {} | List of options (any type: strings, instances, enums, numbers) |
-| Multi | boolean? | false | Allow selecting multiple values |
-| Default | any or {any: boolean}? | nil | Initial selection |
-| Searchable | boolean? | false | Show search filter input |
-| FocusSearch | boolean? | false | Auto-focus search when opening |
-| SearchPlaceholder | string? | "Search..." | Placeholder text for search |
-| Displayer | function(any)? | -- | Custom display function for values |
-| AutoDeselect | boolean? | true | Deselect current value when clicking it again |
-| AllowNull | boolean? | false | Prevent deselecting the last value |
-| Callback | function(any)? | -- | Fired on selection change |
+| `Title` | `string` | `--` | Dropdown label |
+| `Description` | `string?` | `--` | Description text |
+| `Values` | `{any}?` | `{}` | Options list (strings, numbers, instances, enums, tables) |
+| `Multi` | `boolean?` | `false` | Allow multiple selections (`{ [val] = true }`) |
+| `Default` | `any \| {any}?` | `nil` | Initial value or array/map of values |
+| `Searchable` | `boolean?` | `false` | Show search input inside dropdown |
+| `FocusSearch` | `boolean?` | `false` | Auto-focus search box on open |
+| `SearchPlaceholder` | `string?` | `"Search..."` | Search input placeholder |
+| `Displayer` | `(any) -> string?` | `Prettify` | Custom label formatter |
+| `AutoDeselect` | `boolean?` | `false` | Clicking active option deselects it |
+| `AllowNull` | `boolean?` | `false` | Allow empty selection |
+| `Callback` | `(any) -> ()?` | `--` | Fired when selection changes |
 
-### Methods
-
-```lua
-Dropdown:SetValue("four")                           -- Single: set value
-Dropdown:SetValue({three = true, five = true})     -- Multi: set values (table map)
-Dropdown:SetValues({"a", "b", "c"})                -- Replace all options
-Dropdown:Open()                                     -- Open dropdown list
-Dropdown:Close()                                    -- Close dropdown list
-Dropdown:Display()                                  -- Update display text
-Dropdown:GetActiveValues()                          -- Get currently selected values
-Dropdown:OnChanged(function(v)                      -- Listen for changes
-    print("Value:", v)
-end)
-```
-
-### Multi-Select Example
-
-```lua
-local MultiDropdown = Tabs.Main:AddDropdown("MultiDropdown", {
-    Title = "Multi Dropdown",
-    Values = {"one", "two", "three", "four"},
-    Multi = true,
-    Default = {"seven", "twelve"},
-})
-
-MultiDropdown:OnChanged(function(Value)
-    local Values = {}
-    for Value, State in next, Value do
-        table.insert(Values, Value)
-    end
-    print("Selected:", table.concat(Values, ", "))
-end)
-```
+Methods: `SetValue(val)`, `SetValues(list)`, `Open()`, `Close()`, `Display()`, `GetActiveValues()`, `OnChanged(fn)`.
 
 ## Colorpicker
 
-A color picker with HSV map, hue slider, hex/RGB input, and optional transparency.
-
 ```lua
-local Colorpicker = Tabs.Main:AddColorpicker("MyColorpicker", {
-    Title = "Colorpicker",
-    Description = "Pick a color",
-    Default = Color3.fromRGB(96, 205, 255),
-    Transparency = 0,
-    UpdateOnChange = false,
-    Callback = function()
-        print("Color changed:", Colorpicker.Value)
-    end
+local Colorpicker = Tabs.Main:AddColorpicker("MyColor", {
+	Title = "ESP Color",
+	Description = "Pick a color",
+	Default = Color3.fromRGB(96, 205, 255),
+	Transparency = 0,       -- omit to hide alpha slider
+	UpdateOnChange = true,  -- live callback while dragging
+	Callback = function()
+		print(Colorpicker.Value, Colorpicker.Transparency)
+	end,
 })
-```
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| Title | string | -- | Colorpicker label |
-| Description | string? | -- | Description text |
-| Default | Color3? | Color3.new(1, 1, 1) | Initial color |
-| Transparency | number? | nil | Initial transparency (0-1), shows alpha slider if set |
-| UpdateOnChange | boolean? | false | Fire callback while sliding (live preview) |
-| Callback | function()? | -- | Fired on color change |
-
-### Methods
-
-```lua
-Colorpicker:SetValueRGB(Color3.fromRGB(0, 255, 140))        -- Set from RGB
-Colorpicker:SetValue({Hue, Sat, Vib}, Transparency?)   -- Set from HSV
-Colorpicker:OnChanged(function()                          -- Listen for changes
-    print("Color:", Colorpicker.Value)
-end)
+Colorpicker:SetValueRGB(Color3.fromRGB(0, 255, 140), 0.2)
+Colorpicker:SetValue({ H, S, V }, transparency)
 ```
 
 ## Keybind
 
-A keybind picker with Always/Toggle/Hold modes.
-
 ```lua
 local Keybind = Tabs.Main:AddKeybind("MyKeybind", {
-    Title = "Keybind",
-    Description = "Keybind Description",
-    Mode = "Toggle",   -- "Always", "Toggle", or "Hold"
-    Default = "LeftControl",
-    Callback = function(Value)
-        print("Keybind clicked!", Value)
-    end,
-    ChangedCallback = function(New)
-        print("Keybind changed to:", New)
-    end
+	Title = "Keybind",
+	Mode = "Toggle", -- "Always", "Toggle", or "Hold"
+	Default = "LeftControl", -- or "MB1", "MB2"
+	Callback = function(state)
+		print("Keybind state:", state)
+	end,
+	ChangedCallback = function(newKey)
+		print("Rebound to:", newKey)
+	end,
 })
 ```
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| Title | string | -- | Keybind label |
-| Description | string? | -- | Description text |
-| Mode | string? | "Toggle" | "Always": always active, "Toggle": click to toggle, "Hold": active while held |
-| Default | string? | "" | Default key (e.g. "LeftControl", "MB1", "MB2") |
-| Callback | function(boolean)? | -- | Fired when keybind is pressed/released |
-| ChangedCallback | function(KeyCode or UserInputType)? | -- | Fired when the bound key changes |
-
-### Methods
-
-```lua
-Keybind:GetState()                          -- Check if keybind is currently active
-Keybind:SetValue("MB2", "Toggle")          -- Set key and mode
-Keybind:DoClick()                           -- Manually trigger the keybind
-Keybind:OnClick(function()                  -- Listen for click events
-    print("Clicked, state:", Keybind:GetState())
-end)
-Keybind:OnChanged(function()                -- Listen for key/mode changes
-    print("Changed:", Keybind.Value)
-end)
-```
-
-### State Checking Loop
-
-```lua
-task.spawn(function()
-    while task.wait() do
-        if Keybind:GetState() then
-            print("Keybind is being held down")
-        end
-        if Fluent.Unloaded then break end
-    end
-end)
-```
+Methods: `GetState()`, `SetValue(key, mode)`, `DoClick()`, `OnClick(fn)`, `OnChanged(fn)`.
 
 ## Input
 
-A text input field with validation options.
-
 ```lua
 local Input = Tabs.Main:AddInput("MyInput", {
-    Title = "Input",
-    Description = "Enter text",
-    Default = "Default",
-    Placeholder = "Type here...",
-    Numeric = false,
-    Finished = false,
-    MaxLength = 100,
-    ClearOnFocusLost = false,
-    Callback = function(Value)
-        print("Input changed:", Value)
-    end
+	Title = "Amount",
+	Description = "Numeric input with bounds",
+	Default = "10",
+	Placeholder = "Enter number...",
+	Numeric = true,
+	Min = 1,
+	Max = 100,
+	Finished = true,
+	MaxLength = 10,
+	ClearOnFocusLost = false,
+	Callback = function(value)
+		print("Input:", value)
+	end,
 })
-```
-
-| Option | Type | Default | Description |
-|---|---|---|---|
-| Title | string | -- | Input label |
-| Description | string? | -- | Description text |
-| Default | string? | "" | Initial text |
-| Placeholder | string? | "" | Placeholder text |
-| Numeric | boolean? | false | Only allow numeric input |
-| Min | number? | -- | Minimum value (only when Numeric is true) |
-| Max | number? | -- | Maximum value (only when Numeric is true) |
-| Finished | boolean? | false | Only fire callback on Enter press |
-| MaxLength | number? | -- | Maximum character count |
-| ClearOnFocusLost | boolean? | false | Clear text on focus lost (only when Finished is true) |
-| Callback | function(string)? | -- | Fired on value change |
-
-### Methods
-
-```lua
-Input:SetValue("New text")     -- Set text
-Input:OnChanged(function()     -- Listen for changes
-    print("Value:", Input.Value)
-end)
 ```
 
 ## Paragraph
 
-A static text display element (not interactive).
-
 ```lua
 local Paragraph = Tabs.Main:AddParagraph("MyParagraph", {
-    Title = "Paragraph",
-    Content = "This is a paragraph.\nSecond line!",
-    TitleAlignment = "Left",
-    ContentAlignment = "Left"
+	Title = "Status",
+	Content = "Idle",
+	TitleAlignment = "Left",   -- "Left", "Center", "Middle", or Enum.TextXAlignment
+	ContentAlignment = "Left",
 })
-```
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| Title | string | -- | Paragraph title |
-| Content | string? | "" | Main text content |
-| TitleAlignment | string or Enum? | "Left" | "Left", "Center", "Middle", or TextXAlignment |
-| ContentAlignment | string or Enum? | "Left" | "Left", "Center", "Middle", or TextXAlignment |
-| Callback | function()? | -- | Optional callback (not commonly used) |
-
-### Methods
-
-```lua
-Paragraph:SetValue("New content")     -- Update content
-Paragraph:SetContent("New content")   -- Update content (alias)
-Paragraph:OnChanged(function()         -- Listen for changes
-    print("Content changed")
-end)
+Paragraph:SetValue("Running")
+Paragraph:SetContent("Done") -- alias
 ```
 
 ## Divider
 
-A horizontal or vertical separator line with theme color.
-
 ```lua
-local Divider = Section:AddDivider()
+Section:AddDivider()
 ```
 
-Divider adapts orientation:
-- Horizontal in regular sections
-- Vertical inside Groups
+Adapts automatically: horizontal inside Tabs/Sections, vertical inside Groups.
 
 ## Space
 
-A transparent spacer to control layout gaps.
-
 ```lua
-local Space = Section:AddSpace({ Columns = 2 })  -- 14px gap (default: 7px per column)
+Section:AddSpace({ Columns = 2 }) -- 7px per column
 ```
-
-Space sizing:
-- Vertical in Sections
-- Horizontal in Groups/HStacks
 
 ## SubTabBar
 
-A horizontal tab selector element (Segmented Control) to split configurations inside a single tab container.
+Horizontal pill switcher inside any Tab or Section. Each returned sub-container supports sections and all Fluent elements (and integrates with `SaveManager`).
 
 ```lua
 local SubTabContainers = Tabs.Main:AddSubTabBar({
-    SubTabs = { "Floor 2", "Floor 3", "Floor 4" },
-    Default = "Floor 2"
+	SubTabs = { "Farm", "Boss", "Rewards" },
+	Default = "Farm",
 })
 
--- Add elements to the sub-tabs
-SubTabContainers["Floor 2"]:AddToggle("Toggle_F2", {
-    Title = "Auto Farm Floor 2",
-    Default = false
-})
+local FarmSection = SubTabContainers["Farm"]:AddSection("Auto Farm")
+FarmSection:AddToggle("AutoFarm", { Title = "Enable", Default = false })
 ```
-
-| Option | Type | Default | Description |
-|---|---|---|---|
-| SubTabs | {string}? | -- | List of sub-tab names (Required if `Values` is not set) |
-| Values | {string}? | -- | Alternative alias for `SubTabs` |
-| Default | string? | first option | Initial selected sub-tab |
-
-### Methods
-
-No direct methods are available on the SubTabBar bar itself. The returned `SubTabContainers` dictionary contains sub-container objects that inherit all standard Element methods (`AddToggle`, `AddDropdown`, etc.), making it fully compatible with `SaveManager`.
 
 ---
 
-# Notifications
+# Notifications & Dialogs
 
-Notifications appear in the bottom-right corner with a frosted glass background.
+## Notifications
 
 ```lua
-local Notification = Fluent:Notify({
-    Title = "Notification",
-    Content = "This is the main text",
-    SubContent = "Optional extra text",
-    Duration = 5,               -- seconds, nil = persistent
-    Buttons = {                 -- optional action buttons
-        {
-            Title = "OK",
-            Callback = function()
-                print("OK clicked")
-            end
-        }
-    },
-    Sound = {                   -- optional sound
-        SoundId = "rbxassetid://123456789"
-    }
+local Notif = Fluent:Notify({
+	Title = "Notification",
+	Content = "Main message",
+	SubContent = "Optional subtext",
+	Duration = 5, -- nil = persistent
+	Buttons = {
+		{ Title = "OK", Callback = function() end },
+	},
+	Sound = {
+		SoundId = "rbxassetid://123456789",
+	},
 })
-
--- Notification object properties
-print(Notification.Closed)   -- boolean, becomes true when closed
 ```
 
-| Option | Type | Description |
-|---|---|---|
-| Title | string | Notification title |
-| Content | string | Main text |
-| SubContent | string? | Secondary text |
-| Duration | number? | Auto-close after N seconds (nil = persistent) |
-| Buttons | {Button}? | Array of {Title, Callback} |
-| Sound | table? | Sound config: {SoundId = "rbxassetid://..."} |
-
----
-
-# Dialogs
-
-Modal dialogs with customizable buttons.
+## Dialogs
 
 ```lua
 Window:Dialog({
-    Title = "Confirm",
-    Content = "Are you sure?",
-    Buttons = {
-        {
-            Title = "Yes",
-            Callback = function()
-                print("Confirmed")
-            end
-        },
-        {
-            Title = "No",
-            Callback = function()
-                print("Cancelled")
-            end
-        }
-    }
+	Title = "Confirm",
+	Content = "Proceed with this action?",
+	Yield = false, -- set true to block until closed
+	Buttons = {
+		{ Title = "Confirm", Callback = function() end },
+		{ Title = "Cancel" },
+	},
 })
 ```
-
-| Option | Type | Description |
-|---|---|---|
-| Title | string | Dialog title |
-| Content | string | Dialog body text |
-| Buttons | {Button} | Array of {Title, Callback} |
 
 ---
 
 # Themes
 
-Fluent Renewed Plus comes with 61 built-in themes.
+Fluent ships with **58 built-in themes** (`Vynixu` is the default):
 
-## Setting a Theme
-
-```lua
-Fluent:SetTheme("Dark")           -- Set at runtime
-
--- Or set in the Window config:
-Fluent:CreateWindow({ Theme = "Vynixu" })
-```
-
-## Available Themes
-
-- Vynixu (default)
-- Dark
-- Darker
-- Light
-- Quiet Light
-- Aqua
-- Tomorrow Night Blue
-- Abyss
-- Amethyst
-- Amethyst Dark
-- Rose
-- Yaru
-- United Ubuntu
-- Elementary
-- Yaru Dark
-- United GNOME
-- Arc Dark
-- Ambiance
-- Adapta Nokto
-- Monokai
-- Monokai Classic
-- Monokai Vibrant
-- Monokai Dimmed
-- Typewriter
-- Dark Typewriter
-- Kimbie Dark
-- Solarized Dark
-- Solarized Light
-- DuoTone Dark Sea
-- DuoTone Dark Sky
-- DuoTone Dark Space
-- DuoTone Dark Forest
-- DuoTone Dark Earth
-- VSC Dark+
-- VSC Dark Modern
-- VSC Dark High Contrast
-- VSC Light+
-- VSC Light Modern
-- VSC Light High Contrast
-- VSC Red
-- VS Dark
-- VS Light
-- GitHub Dark
-- GitHub Dark Dimmed
-- GitHub Dark Default
-- GitHub Dark High Contrast
-- GitHub Dark Colorblind
-- GitHub Light
-- GitHub Light Default
-- GitHub Light High Contrast
-- GitHub Light Colorblind
-- Viow Arabian
-- Viow Arabian Mix
-- Viow Darker
-- Viow Flat
-- Viow Light
-- Viow Mars
-- Viow Neon
-
-## Custom Themes
-
-A theme file returns a table of color properties:
+`Vynixu`, `Dark`, `Darker`, `Light`, `Quiet Light`, `Aqua`, `Tomorrow Night Blue`, `Abyss`, `Amethyst`, `Amethyst Dark`, `Rose`, `Yaru`, `United Ubuntu`, `Elementary`, `Yaru Dark`, `United GNOME`, `Arc Dark`, `Ambiance`, `Adapta Nokto`, `Monokai`, `Monokai Classic`, `Monokai Vibrant`, `Monokai Dimmed`, `Typewriter`, `Dark Typewriter`, `Kimbie Dark`, `Solarized Dark`, `Solarized Light`, `DuoTone Dark Sea`, `DuoTone Dark Sky`, `DuoTone Dark Space`, `DuoTone Dark Forest`, `DuoTone Dark Earth`, `VSC Dark+`, `VSC Dark Modern`, `VSC Dark High Contrast`, `VSC Light+`, `VSC Light Modern`, `VSC Light High Contrast`, `VSC Red`, `VS Dark`, `VS Light`, `GitHub Dark`, `GitHub Dark Dimmed`, `GitHub Dark Default`, `GitHub Dark High Contrast`, `GitHub Dark Colorblind`, `GitHub Light`, `GitHub Light Default`, `GitHub Light High Contrast`, `GitHub Light Colorblind`, `Viow Arabian`, `Viow Arabian Mix`, `Viow Darker`, `Viow Flat`, `Viow Light`, `Viow Mars`, `Viow Neon`.
 
 ```lua
-return {
-    Accent = Color3.fromRGB(96, 205, 255),
-    AcrylicMain = Color3.fromRGB(60, 60, 60),
-    AcrylicBorder = Color3.fromRGB(90, 90, 90),
-    AcrylicGradient = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)),
-        ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1))
-    }),
-    AcrylicNoise = 0.9,
-    TitleBarLine = Color3.fromRGB(30, 30, 30),
-    Tab = Color3.fromRGB(35, 35, 35),
-    Element = Color3.fromRGB(30, 30, 30),
-    ElementBorder = Color3.fromRGB(45, 45, 45),
-    InElementBorder = Color3.fromRGB(40, 40, 40),
-    ElementTransparency = 0,
-    Text = Color3.fromRGB(230, 230, 230),
-    SubText = Color3.fromRGB(160, 160, 160),
-    -- Optional (falls back to Dark theme defaults):
-    ToggleToggled = ...,
-    SliderRail = ...,
-    Keybind = ...,
-    Input = ..., InputFocused = ..., InputIndicator = ...,
-    Dialog = ..., DialogHolder = ..., DialogHolderLine = ...,
-    DialogButton = ..., DialogButtonBorder = ...,
-    DialogBorder = ..., DialogInput = ..., DialogInputLine = ...,
-    DropdownFrame = ..., DropdownHolder = ...,
-    DropdownBorder = ..., DropdownOption = ...,
-    Hover = ..., HoverChange = ...
-}
+Fluent:SetTheme("Dark")
 ```
 
 ---
 
 # Icons
 
-Fluent Renewed Plus includes icons from two icon sets:
+Fluent includes **10,616 icons** from two icon sets:
 
-- Lucide 0.469.0 (1,544 icons)
-- Phosphor 2.1.0 (9,072 icons)
-
-Total: approximately 10,616 icons.
-
-## Usage
+- **Lucide 0.469.0** (1,544 icons) — e.g. `"home"`, `"settings"`, `"crosshair"`, `"layers"`
+- **Phosphor 2.1.0** (9,072 icons) — prefixed with `phosphor-`, e.g. `"phosphor-users-bold"`, `"phosphor-eye"`
 
 ```lua
 local IconData = Fluent.Utilities:GetIcon("home")
--- Returns: {Image = "rbxassetid://...", ImageRectSize = Vector2.new(...), ImageRectOffset = Vector2.new(...)}
-
--- Use in tabs:
 Window:AddTab({ Title = "Main", Icon = "home" })
 ```
-
-Browse available icons at https://lucide.dev/icons/ (Lucide) and https://phosphoricons.com/ (Phosphor).
-
-Icon names are in kebab-case (e.g. `"arrow-right"`, `"settings"`, `"user-circle"`).
 
 ---
 
@@ -874,444 +535,107 @@ Icon names are in kebab-case (e.g. `"arrow-right"`, `"settings"`, `"user-circle"
 
 ## SaveManager
 
-SaveManager handles saving and loading UI element states (Toggle, Slider, Dropdown, Colorpicker, Keybind, Input) to JSON files.
-
-### Loading
-
-```lua
-local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/SaveManager.lua"))()
-```
-
-### Setup
+Persists `Toggle`, `Slider`, `Dropdown` (including custom `Displayer` tables), `Colorpicker`, `Keybind`, and `Input` values as JSON under `{Folder}/settings/`. Automatically ignores `ExtraSetting_*` options and provides overwrite/delete confirmation dialogs, **Reset to default**, and **Clear autoload**.
 
 ```lua
 SaveManager:SetLibrary(Fluent)
-SaveManager:SetFolder("MyScript/settings")     -- folder path for configs
-SaveManager:IgnoreThemeSettings()               -- skip ThemeManager indexes
-SaveManager:SetIgnoreIndexes({"UnwantedToggle"}) -- skip specific options
+SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({})
+SaveManager:SetFolder("Perfectus/MyScript")
+SaveManager:BuildConfigSection(Tabs.Settings)
+SaveManager:LoadAutoloadConfig()
 ```
 
 ### Methods
 
-| Method | Arguments | Description |
-|---|---|---|
-| SetLibrary(lib) | table | Link the library (required) |
-| SetFolder(path) | string | Set config storage folder |
-| SetIgnoreIndexes(list) | {string} | Skip specific option IDs |
-| IgnoreThemeSettings() | -- | Convenience: ignores InterfaceManager indexes |
-| Save(name) | string | Save current options to {name}.json |
-| Load(name) | string | Load options from {name}.json |
-| Delete(name) | string | Delete a config file (also clears autoload) |
-| RefreshConfigList() | -> {string} | List available config names |
-| LoadAutoloadConfig() | -- | Load the autoload config if set |
-| BuildFolderTree() | -- | Create folder structure |
-| BuildConfigSection(tab) | Tab | Build config management UI |
-
-### UI Section
-
-When `BuildConfigSection()` is called, the following UI elements are created:
-
-- **Config Name input** (`SaveManager_ConfigName`) -- name for new config
-- **Config List dropdown** (`SaveManager_ConfigList`) -- select existing config
-- **Create Config button** -- saves new config (notifies overwrite if exists)
-- **Load Config button** -- loads selected config
-- **Delete Config button** -- deletes selected config (clears autoload if applicable)
-- **Refresh List button** -- refreshes config dropdown
-- **Set as Autoload button** -- marks config for auto-load
-
-```lua
-SaveManager:BuildConfigSection(Tabs.Settings)
-SaveManager:LoadAutoloadConfig()  -- load autoload at startup
-```
+| Method | Description |
+|---|---|
+| `SetLibrary(lib)` | Link the Fluent library |
+| `SetFolder(path)` | Set storage root folder |
+| `IgnoreThemeSettings()` | Ignore `InterfaceManager` options |
+| `SetIgnoreIndexes(list)` | Ignore specific option IDs |
+| `Save(name)` / `Load(name)` / `Delete(name)` | Manage named configs |
+| `RefreshConfigList()` | Return array of saved config names |
+| `CaptureDefaults()` | Snapshot initial option defaults |
+| `BuildConfigSection(tab)` | Build config management UI |
+| `LoadAutoloadConfig()` | Load saved autoload config if present |
 
 ## InterfaceManager
 
-InterfaceManager persists interface settings (theme, acrylic, transparency, minimize keybind).
-
-### Loading
-
-```lua
-local InterfaceManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/InterfaceManager.lua"))()
-```
-
-### Setup
+Persists Theme, Acrylic, Transparency, and Minimize keybind in `{Folder}/options.json`.
 
 ```lua
 InterfaceManager:SetLibrary(Fluent)
-InterfaceManager:SetFolder("MyScript")
-```
-
-### Methods
-
-| Method | Arguments | Description |
-|---|---|---|
-| SetLibrary(lib) | table | Link the library (required) |
-| SetFolder(path) | string | Set storage folder |
-| SaveSettings() | -- | Save current settings to {folder}/options.json |
-| LoadSettings() | -- | Load settings from {folder}/options.json |
-| BuildFolderTree() | -- | Create folder structure |
-| BuildInterfaceSection(tab) | Tab | Build interface settings UI |
-
-### Generated UI Elements
-
-- **Theme dropdown** (`InterfaceManager_InterfaceTheme`) -- select theme
-- **Acrylic toggle** (`InterfaceManager_AcrylicToggle`, only if `Library.UseAcrylic`)
-- **Transparency toggle** (`InterfaceManager_TransparentToggle`)
-- **Menu keybind** (`InterfaceManager_MenuKeybind`) -- sets `Library.MinimizeKeybind`
-
-```lua
+InterfaceManager:SetFolder("Perfectus")
 InterfaceManager:BuildInterfaceSection(Tabs.Settings)
-InterfaceManager:LoadSettings()   -- load saved settings at startup
 ```
 
 ## ExtraSetting
 
-ExtraSetting provides utility toggles for AFK mode, FPS boost, anti-AFK, auto rejoin, and more.
-
-### Loading
+Provides two sections (**Utilities** and **Performance & Automation**) and persists settings to `{Folder}/extra/extra_config.json`.
 
 ```lua
-local ExtraSetting = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/ExtraSetting.lua"))()
+ExtraSetting:SetLibrary(Fluent) -- also injects Fluent:Rejoin()
+ExtraSetting:SetFolder("Perfectus")
+
+-- Optional custom links (rendered as copy-to-clipboard buttons)
+ExtraSetting:SetLinks({
+	{ Title = "Documentation", Description = "Copy docs link", Url = "https://github.com/perfectusmim1/Fluent" },
+})
+
+-- Optional periodic tip/announcement notifications
+ExtraSetting:SetRandomNotify({
+	Interval = { Min = 300, Max = 600 },
+	Messages = {
+		{ Title = "Tip", Content = "Hold the floating button for 3 seconds to reset window position and size." },
+	},
+})
+
+-- Enables Auto Rejoin timer + Auto Execute on teleport/rejoin
+ExtraSetting.AutoExecuteUrl = "https://raw.githubusercontent.com/perfectusmim1/Fluent/main/Example.luau"
+
+ExtraSetting:BuildExtraSection(Tabs.Extra)
+
+ExtraSetting:SetAFKInfo("Players", function()
+	return "Players online", #game:GetService("Players"):GetPlayers()
+end)
 ```
 
-### Setup
+### Built-in ExtraSetting Sections
 
-```lua
-ExtraSetting:SetLibrary(Fluent)
-ExtraSetting:SetFolder("MyScript")
-ExtraSetting:BuildExtraSection(Tabs.Settings)
-```
-
-### Methods
-
-| Method | Arguments | Description |
-|---|---|---|
-| SetLibrary(lib) | table | Link the library (also adds Fluent:Rejoin()) |
-| SetFolder(path) | string | Set config folder |
-| SetAFKInfo(key, callback) | string, function | Add custom info to the AFK overlay |
-| RemoveAFKInfo(key) | string | Remove a custom AFK info line |
-| Init() | -- | Initialize all subsystems (called automatically by `BuildExtraSection()`) |
-| BuildExtraSection(tab) | Tab | Build the Extra tab UI |
-
-### UI Sections
-
-#### Links
-- GitHub button (always shown)
-- Discord button (only shown if `ExtraSetting.Discord` is set)
-
-#### Anti-AFK
-- Anti-AFK toggle
-- Auto Reconnect toggle
-
-#### Performance
-- Unlock FPS toggle (only if `setfpscap` is available)
-- FPS Boost toggle (applies boost after 5 seconds)
-- FPS Overlay toggle (top-right display showing FPS and memory)
-
-#### AFK Mode
-- Enable AFK toggle (disables 3D rendering, shows black overlay)
-- Auto AFK Time input (idle time before auto-enter)
-- Auto Enter AFK toggle
-
-The AFK overlay displays:
-- Current time
-- FPS counter
-- RAM usage
-- Custom info via `:SetAFKInfo()`
-- Double-tap the minimize key to exit AFK mode
-
-#### Auto Rejoin and Execute
-
-Requires both `queue_on_teleport` capability and `ExtraSetting.AutoExecuteUrl` to be set.
-
-- Auto Rejoin Time input (minutes)
-- Enable Auto Rejoin Timer toggle
-- Auto Execute on Rejoin toggle (executes the URL script after rejoining)
-
-### Config Persistence
-
-ExtraSetting saves its configuration to `{Folder}/settings/extra/extra_config.json` (separate from SaveManager).
-
-### Discord and AutoExecuteUrl
-
-```lua
--- Before Init(), set these optional values:
-ExtraSetting.Discord = "https://discord.gg/invite"    -- shows Discord button
-ExtraSetting.AutoExecuteUrl = "https://pastebin.com/raw/..."  -- enables auto rejoin section
-```
+1. **Utilities**:
+   - Custom `Links` buttons (when configured)
+   - `WalkSpeed` slider (`20–200`) + `Enable WalkSpeed` toggle
+   - `JumpPower` slider (`20–200`) + `Enable JumpPower` toggle
+   - `Noclip` toggle
+   - `Disable Purchase Prompts` toggle
+   - `Tips & Announcements` toggle (when `RandomNotifyConfig` is set)
+   - `Auto Reconnect` toggle
+2. **Performance & Automation**:
+   - `Unlock FPS` toggle (when `setfpscap` is available)
+   - `FPS Boost` toggle (applies after 5s on startup if saved enabled)
+   - `FPS Overlay` toggle (top-right FPS & memory monitor)
+   - `AFK Mode` toggle (disables 3D rendering, mutes audio, shows black overlay with stats)
+   - `Auto AFK Mode` dropdown (`Disabled`, `10 Seconds`, `1 Minute` .. `30 Minutes`)
+   - `Auto Rejoin` dropdown (`Disabled`, `15 Minutes` .. `12 Hours`, shown when `queue_on_teleport` & `AutoExecuteUrl` are set)
+   - `Auto Execute` toggle
 
 ---
 
-# Advanced
+# Window Controls & Lifecycle
 
-## Creator Module
-
-The Creator module is the core UI engine. It handles instance creation, theme management, and spring animations.
-
-```lua
-local Creator = Fluent.Creator  -- accessed internally
-```
-
-| Method | Signature | Description |
-|---|---|---|
-| New(Class, Properties, Children) | (string, table?, {Instance}?) -> Instance | Create instance with default props and theme support |
-| AddSignal(Signal, Function) | (RBXScriptSignal, function) | Connect and store a signal for cleanup |
-| Disconnect() | () | Disconnect all stored signals |
-| GetThemeProperty(Property) | (string) -> any | Get a theme color/value |
-| UpdateTheme(RegistryIndex?) | (Instance?) | Re-apply theme colors |
-| AddThemeObject(Object, Properties) | (Instance, {string: any}) | Register object for theme updates |
-| OverrideTag(Object, Properties) | (Instance, {string: any}) | Override theme tag on existing object |
-| SpringMotor(Initial, Instance, Prop, ...) | (...) -> (Motor, SetValue) | Create a Flipper spring motor for smooth animation |
-
-## Acrylic System
-
-The acrylic blur uses a DepthOfField effect for frosted glass. It consists of:
-
-- A translucent white base layer
-- A dark background layer (theme: AcrylicMain)
-- A white gradient overlay (theme: AcrylicGradient)
-- A noise texture layer (theme: AcrylicNoise)
-- A border stroke (theme: AcrylicBorder)
-- A DepthOfField blur part positioned behind the UI
-
-```lua
-Fluent:ToggleAcrylic(true)    -- Enable
-Fluent:ToggleAcrylic(false)   -- Disable
-```
-
-## Hide Button
-
-A floating toggle button that shows/hides the window. On mobile it appears automatically by default.
-
-| Value | Behaviour |
-|---|---|
-| `nil` (default) | **Auto** — only visible on mobile, uses eye/eye-slash icons |
-| `true` | Always visible |
-| `false` | Hidden entirely |
-
-```lua
--- Enable always-visible hide button:
-Fluent:CreateWindow({
-    HideButton = true
-})
-```
-
-Uses `Mobile.Size` and `Mobile.GetIcon` for sizing and icons. Draggable.
-
-## Window Resize
-
-When `Resize = true`, a bottom-right resize handle appears. The minimum size is controlled by `MinSize`.
-
-```lua
-Fluent:CreateWindow({
-    Resize = true,
-    MinSize = Vector2.new(470, 380)
-})
-```
-
-## Window Methods
-
-| Method | Description |
-|---|---|
-| Window:Minimize() | Toggle window visibility |
-| Window:Maximize(Value, NoPos, Instant) | Maximize / restore |
-| Window:Dialog(Config) | Open a modal dialog |
-| Window:AddTab(Config) | Add a new tab |
-| Window:SelectTab(Tab) | Switch to a tab |
-| Window:Destroy() | Destroy the window |
-
-## Window Signals
-
-| Signal | Description |
-|---|---|
-| OnMinimized | Fired when window is minimized |
-| PostMinimized | Fired after minimize animation |
-| OnMaximized | Fired when window is maximized |
-| PostMaximized | Fired after maximize animation |
-
-## Mobile Support
-
-```lua
-Fluent:CreateWindow({
-    Mobile = {
-        GetIcon = function() end,    -- custom icon function
-        Size = 40                    -- icon size
-    }
-})
-```
-
-When on mobile, a `Window.HideButton` appears for toggling visibility.
-
-## Library Signals
-
-```lua
-Fluent.OnUnload:Connect(function()
-    print("Library is being destroyed")
-end)
-
-Fluent.PostUnload:Connect(function()
-    print("Destroy animation complete")
-end)
-
-Fluent.ThemeChanged:Connect(function()
-    print("Theme changed to:", Fluent.Theme)
-end)
-```
-
-## Safe Callback
-
-```lua
-Fluent:SafeCallback(function()
-    print("This runs with pcall protection")
-    error("This error will be caught and shown as a notification")
-end)
-```
-
-## Destroy
-
-```lua
-Fluent:Destroy()   -- Fade-out animation, fires OnUnload/PostUnload
-```
+- **Reset UI Position & Size**: Hold the floating `HideButton` for 3 seconds without dragging.
+- **Drag & Resize**: Drag via the top title bar or bottom drag pill; resize from the bottom-right corner when `Resize = true`.
+- **Unload Cleanly**: Check `Fluent.Unloaded` in background loops and call `Fluent:Destroy()` to disconnect all signals and remove GUIs.
 
 ---
 
-# Hints
+# Complete Example
 
-## Breaking Coroutine Loops
-
-Always check `Fluent.Unloaded` to break out of loops when the library is destroyed.
-
-```lua
-task.spawn(function()
-    while task.wait(1) do
-        print("Running...")
-        if Fluent.Unloaded then break end
-    end
-end)
-```
-
----
-
-# Examples
-
-```lua
-local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
-local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/SaveManager.lua"))()
-local InterfaceManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/InterfaceManager.lua"))()
-local ExtraSetting = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/ExtraSetting.lua"))()
-
-local Window = Fluent:CreateWindow({
-    Title = "Fluent " .. Fluent.Version,
-    SubTitle = "by dawid",
-    TabWidth = 160,
-    Size = UDim2.fromOffset(470, 380),
-    Resize = true,
-    Acrylic = true,
-    Theme = "Vynixu",
-    MinimizeKey = Enum.KeyCode.RightControl,
-    HideButton = true,
-    Transparency = false
-})
-
-local Tabs = {
-    Main = Window:AddTab({ Title = "Main", Icon = "home" }),
-    Settings = Window:AddTab({ Title = "Settings", Icon = "settings" })
-}
-
-local Options = Fluent.Options
-
-do
-    Fluent:Notify({
-        Title = "Welcome",
-        Content = "Fluent Renewed Plus loaded!",
-        Duration = 5
-    })
-
-    Tabs.Main:AddParagraph({
-        Title = "About",
-        Content = "This is an example script."
-    })
-
-    Tabs.Main:AddButton({
-        Title = "Button",
-        Description = "Click for dialog",
-        Callback = function()
-            Window:Dialog({
-                Title = "Dialog",
-                Content = "Hello!",
-                Buttons = {
-                    { Title = "OK", Callback = function() print("OK") end }
-                }
-            })
-        end
-    })
-
-    local Toggle = Tabs.Main:AddToggle("MyToggle", {
-        Title = "Toggle",
-        Default = false,
-        Callback = function(v) print("Toggle:", v) end
-    })
-
-    local Slider = Tabs.Main:AddSlider("MySlider", {
-        Title = "Slider",
-        Default = 5,
-        Min = 0,
-        Max = 10,
-        Rounding = 1,
-        Callback = function(v) print("Slider:", v) end
-    })
-
-    local Dropdown = Tabs.Main:AddDropdown("MyDropdown", {
-        Title = "Dropdown",
-        Values = {"A", "B", "C"},
-        Default = 1,
-        Callback = function(v) print("Dropdown:", v) end
-    })
-
-    local Colorpicker = Tabs.Main:AddColorpicker("MyColorpicker", {
-        Title = "Color",
-        Default = Color3.fromRGB(96, 205, 255)
-    })
-
-    local Keybind = Tabs.Main:AddKeybind("MyKeybind", {
-        Title = "Keybind",
-        Mode = "Toggle",
-        Default = "LeftControl",
-        Callback = function(v) print("Keybind:", v) end
-    })
-
-    local Input = Tabs.Main:AddInput("MyInput", {
-        Title = "Input",
-        Default = "text",
-        Callback = function(v) print("Input:", v) end
-    })
-end
-
-SaveManager:SetLibrary(Fluent)
-InterfaceManager:SetLibrary(Fluent)
-ExtraSetting:SetLibrary(Fluent)
-
-SaveManager:SetFolder("FluentScript")
-InterfaceManager:SetFolder("FluentScript")
-ExtraSetting:SetFolder("FluentScript")
-
-SaveManager:IgnoreThemeSettings()
-SaveManager:SetIgnoreIndexes({})
-
-InterfaceManager:BuildInterfaceSection(Tabs.Settings)
-SaveManager:BuildConfigSection(Tabs.Settings)
-ExtraSetting:BuildExtraSection(Tabs.Settings)
-
-Window:SelectTab(1)
-
-SaveManager:LoadAutoloadConfig()
-InterfaceManager:LoadSettings()
-```
+See [Example.luau](Example.luau) for a full executor script and [Example.client.luau](Example.client.luau) for a Roblox Studio `LocalScript`.
 
 ---
 
 # License
 
-Fluent Renewed Plus is licensed under the GNU General Public License v3.0.
-
-Source: https://github.com/dawid-scripts/Fluent
+MIT License — Copyright (c) 2024-present Perfectus. See [LICENSE](LICENSE).

@@ -41,7 +41,7 @@ jobs:
           gh release create "${TAG}" --title "${TITLE}" --notes "${NOTES}" --latest || gh release edit "${TAG}" --title "${TITLE}" --notes "${NOTES}" --latest
 
   build-script:
-    name: Bundle and Upload Fluent Renewed
+    name: Bundle and Upload Fluent
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
@@ -63,13 +63,13 @@ jobs:
       - name: Build
         run: lune run Build bundle header=Lune/Build/Header.luau minify=true ci-mode=true
 
-      - name: Upload Minified Fluent Renewed to Artifacts
+      - name: Upload Minified Fluent to Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Fluent.luau
           path: Distribution/Fluent.luau
       
-      - name: Upload Minified Fluent Renewed to Release
+      - name: Upload Minified Fluent to Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -83,7 +83,7 @@ jobs:
           gh release upload "$tag" "Distribution/Fluent.luau" --clobber
         shell: pwsh
       
-      - name: Upload Fluent Renewed Model to Release
+      - name: Upload Fluent Model to Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -97,7 +97,7 @@ jobs:
           gh release upload "$tag" "Distribution/Fluent.rbxm" --clobber
         shell: pwsh
 
-      - name: Upload Fluent Renewed Model to Artifacts
+      - name: Upload Fluent Model to Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Fluent.rbxm

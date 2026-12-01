@@ -1,0 +1,9 @@
+{
+	"name": "Fluent",
+	"tree": {
+		"$path": "Src",
+		"Packages": {
+			"$path": "Packages"
+		}
+	}
+}
